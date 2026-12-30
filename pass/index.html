@@ -22,7 +22,7 @@
   .box li+li{margin-top:18px}
   .input_li li{margin-top:8px}
   .input_li label{display:inline-block;width:70px}
-  input{height:24px;padding:0 5px;border:1px solid #c1c1c1;box-sizing:border-box;width:155px;vertical-align:middle}
+  input{background:#fff;height:24px;padding:0 5px;border:1px solid #c1c1c1;box-sizing:border-box;width:155px;vertical-align:middle}
   #birth{width:64px;margin-right:4px}
   input.bad{border-color:#db3220}
   #error{color:#db3220;font-weight:bold;min-height:18px;margin-top:8px}
@@ -65,7 +65,7 @@
       <form id="form" novalidate autocomplete="off">
         <ul class="input_li">
           <li><label for="birth">생년월일</label><input type="text" id="birth" maxlength="6" inputmode="numeric">예) 080624</li>
-          <li><label for="num">수험번호</label><input type="text" id="num" maxlength="10" inputmode="numeric" pattern="[0-9]*"></li>
+          <li><label for="num">수험번호</label><input type="tel" id="num" maxlength="10" inputmode="numeric" pattern="[0-9]*"></li>
           <li><label for="name">이름</label><input type="text" id="name" maxlength="20"></li>
         </ul>
         <p id="error" role="alert"></p>
@@ -142,16 +142,16 @@
     $('line2').textContent = '';
 
     const passList = { '김로이': '071207', '전지훈': '080624' };   // 이름: 생년월일
-    // 무작위 비율 불합격 4 : 예비 3 : 합격 1
-    const r = Math.random() * 8;
+    // 무작위 확률: 불합격 50%, 예비 40%, 합격 10%
+    const r = Math.random() * 10;
     const listed = passList[name.replace(/\s/g, '')] === $('birth').value.trim();   // 둘 다 맞으면 무조건 합격
-    if (listed || r >= 7) {
+    if (listed || r >= 9) {
       $('line1').textContent = head + '합격하였습니다. 요이이이';
       const pass = document.createElement('span');
       pass.className = 'rank';
       pass.textContent = '합격';
       $('line2').append('축하합니다! 최종 ', pass, '입니다.');
-    } else if (r < 4) {
+    } else if (r < 5) {
       $('line1').textContent = head + '불합격되었습니다.';
     } else {
       const n = Math.floor(Math.random() * 99) + 1;   // 1 ~ 99
